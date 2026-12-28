@@ -161,10 +161,31 @@ cd q4-abstraction
 php index.php
 
 ### Program Output
-Paste your actual program output here.
+Student Lab Scores
+
+Student ID,Name,DCIT 201,DCIT 203
+"12345678","Desmond","85","76"
+"23456789","Michael","72","80"
+"34567890","Daniel","65","90"
+
+Number of records: 3
+Generated on 2026-12-28
+
+marked Report
+Student Lab Scores
+
+| Student ID | Name | DCIT 201 | DCIT 203 |
+| --- | --- | --- | --- |
+| 12345678 | Desmond | 85 | 76 |
+| 23456789 | Michael | 72 | 80 |
+| 34567890 | Daniel | 65 | 90 |
+
+Number of records: 3
+Generated on 2026-12-28
 
 ### Explanation
-Write your answer here.
+The export() method is declared final because the main exporting process should remain the same for all report formats. It handles the steps of getting the column names, formatting the header, processing each row and adding the footer. Declaring it final prevents child classes from overriding or changing this process.On the other hand, formatHeader() and formatRow() are declared abstract because different exporters need different ways of formatting their headers and rows. For example, CsvExporter separates values with commas, while MarkdownExporter uses Markdown table formatting. Therefore, each child class must provide its own implementation of these methods.The interface, abstract class and trait have different roles in the solution.
+The Exportable interface defines the methods that every exporter must implement, which are export() and getFileExtension(). It ensures that all exporter classes follow the same structure.The ReportExporter abstract class provides the common properties and methods shared by the different exporters. It contains the title, date, export process and footer formatting. It also declares abstract methods that the child classes must implement.The Timestampable trait provides reusable timestamp functionality through the stamp() method. It allows the ReportExporter class to include the date and time information without having to write the same code repeatedly.
 
 ## AI Assistance Declaration
 
