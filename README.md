@@ -126,11 +126,34 @@ cd q3-polymorphism
 php index.php
 
 ### Program Output
-Paste your actual program output here.
+CHECKOUT PAYMENT DETAILS
+
+Payment Method: MTN Mobile Money (0241234567)
+Amount: GHS 200.00
+Fee: GHS 2.00
+Total: GHS 202.00
+
+Payment Method: Card ending in 3456
+Amount: GHS 200.00
+Fee: GHS 5.00
+Total: GHS 205.00
+Payment Method: Cash Payment
+Amount: GHS 200.00
+Fee: GHS 0.00
+Total: GHS 200.00
+Payment Method: Bank Transfer (GCB Bank)
+Amount: GHS 200.00
+Fee: GHS 3.50
+Total: GHS 203.50
+TOTAL PAYMENT FEES
+Total Fees: GHS 10.50
+TESTING INVALID MOBILE MONEY NUMBER
+Invalid phone number rejected:
+Phone number must contain 10 digits and start with 0.
 
 ### Explanation
-Write your answer here.
-
+The checkout() function gives different results for each payment object because of polymorphism. All the payment classes implement the same PaymentMethod interface, which requires them to have getName() and getFee() methods. Although the checkout() function uses the same code for every payment method, PHP automatically calls the correct implementation of getName() and getFee() depending on the object passed to it. For example, Mobile Money charges 1%, Card Payment charges 2.5%, Cash Payment has no fee, and Bank Transfer charges a fixed GHS 3.50.
+Therefore, the checkout() function does not need to check the type of payment object because each object knows how to calculate its own fee and provide its own name.
 ## Question 4: Abstraction
 
 ### How to Run
